@@ -1,0 +1,21 @@
+{
+  "name": "Focus App",
+  "short_name": "Focus",
+  "description": "مساحة هادئة للتركيز وإنجاز المهام.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101022",
+  "theme_color": "#101022",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icons/focus-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

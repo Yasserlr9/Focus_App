@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101022" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Focus App" />
+  <title>Focus App | مساحة تركيزك</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/focus-icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/focus-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Focus App الصفحة الرئيسية"><span class="brand-mark">✦</span><span>Focus <b>App</b></span></a>
+      <p class="today" id="todayDate"></p>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">مساحتك الهادئة للإنتاجية</p><br>
+        <h1>ركّز على ما<br><span>يصنع الفرق.</span></h1>
+        <p class="hero-copy">خطوة واحدة، جلسة واحدة، إنجاز واحد في كل مرة.</p>
+      </div>
+      <div class="quote-card"><span>“</span><p>التركيز ليس أن تقول نعم لشيء، بل أن تقول لا لكل ما يشتتك.</p></div>
+    </section>
+
+    <section class="dashboard" aria-label="لوحة التركيز">
+      <article class="timer-card panel">
+        <div class="panel-heading"><div><p class="eyebrow">جلسة الآن</p><h2 id="modeTitle">وقت التركيز</h2></div><span class="status-dot" id="statusText">جاهز</span></div>
+        <div class="mode-switch" role="group" aria-label="اختيار نوع الجلسة">
+          <button class="mode-btn active" data-mode="focus">تركيز <small>30 د</small></button>
+          <button class="mode-btn" data-mode="break">استراحة <small>5 د</small></button>
+        </div>
+        <div class="timer-wrap">
+          <svg class="timer-ring" viewBox="0 0 220 220" aria-hidden="true">
+            <circle class="ring-track" cx="110" cy="110" r="94" />
+            <circle class="ring-progress" id="progressRing" cx="110" cy="110" r="94" />
+          </svg>
+          <div class="time-display"><strong id="timeDisplay">30:00</strong><span id="timerCaption">استعد للتركيز</span></div>
+        </div>
+        <div class="timer-actions">
+          <button class="icon-btn" id="resetBtn" aria-label="إعادة ضبط المؤقت" title="إعادة ضبط">↻</button>
+          <button class="start-btn" id="startBtn"><span class="play-icon">▶</span><span>ابدأ الجلسة</span></button>
+          <button class="icon-btn sound-btn" id="soundBtn" aria-label="تبديل صوت التنبيه" title="صوت التنبيه">♬</button>
+        </div>
+      </article>
+
+      <article class="tasks-card panel">
+        <div class="panel-heading"><div><p class="eyebrow">خطط ليومك</p><h2>مهامي</h2></div><span class="task-count" id="taskCount">0 مهام</span></div>
+        <form class="add-task" id="taskForm"><input id="taskInput" type="text" placeholder="ما الذي تريد إنجازه؟" autocomplete="off" maxlength="100" /><button type="submit" aria-label="إضافة مهمة">+</button></form>
+        <ul class="task-list" id="taskList" aria-live="polite"></ul>
+        <div class="empty-state" id="emptyState"><span>✦</span><p>قائمتك هادئة الآن.<br>أضف مهمة وابدأ.</p></div>
+      </article>
+    </section>
+    <footer><span class="pulse"></span> كل جلسة تركيز تقرّبك من هدفك</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
